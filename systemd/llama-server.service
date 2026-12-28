@@ -1,0 +1,17 @@
+[Unit]
+Description=llama-server — مدل محلی (Qwen2.5-7B-Instruct)
+# اگر ۵ بار در ۲ دقیقه کرش کرد، دست نگه دار (محافظت در برابر کرش‌لوپ)
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+# اسکریپت همان serve-ai.sh است — exec داخلش برای systemd ایده‌آل است
+ExecStart=%h/bin/serve-ai.sh
+# کرش یا kill → ۵ ثانیه بعد دوباره بالا
+Restart=on-failure
+RestartSec=5
+# سقف رم — اگر KV بزرگ نشد و OOM شد، فقط این سرویس ری‌استارت می‌شود نه کل دسکتاپ
+MemoryMax=10G
+
+[Install]
+WantedBy=default.target

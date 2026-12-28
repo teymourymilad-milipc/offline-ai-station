@@ -1,0 +1,22 @@
+[Unit]
+Description=Open WebUI — چت و RAG محلی
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Environment=HF_ENDPOINT=https://hf-mirror.com
+Environment=DATA_DIR=%h/openwebui-data
+Environment=OPENAI_API_BASE_URL=http://127.0.0.1:8080/v1
+Environment=OPENAI_API_KEY=sk-local-123
+Environment=RAG_EMBEDDING_MODEL=intfloat/multilingual-e5-small
+Environment=RAG_EMBEDDING_MODEL_AUTO_PREFIX_QUERY=true
+Environment=RAG_EMBEDDING_QUERY_PREFIX=query: 
+Environment=RAG_EMBEDDING_CONTENT_PREFIX=passage: 
+ExecStart=%h/openwebui-env/bin/open-webui serve --port 3000
+Restart=on-failure
+RestartSec=5
+# Open WebUI سنگین است — سقف رم که کل دسکتاپ را نجات دهد
+MemoryMax=4G
+
+[Install]
+WantedBy=default.target
