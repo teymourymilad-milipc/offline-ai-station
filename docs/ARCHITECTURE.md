@@ -1,63 +1,63 @@
-# ARCHITECTURE.md — قانون‌نامه پروژه
+# ARCHITECTURE.md — project rulebook
 
-> تو یک دستیار کدنویسی هستی که ادامهٔ این پروژه را توسعه می‌دهد. دانش داخلی خودت دربارهٔ Astro را کنار بگذار؛ فقط از الگوهای موجود در این پروژه کپی کن. هر فایل جدید باید شبیه همان نوع فایل موجود باشد.
+> You are a coding assistant continuing the development of this project. Set aside your built-in knowledge about Astro; only copy the patterns that already exist in this project. Every new file must look like the existing file of the same kind.
 
-## نقشه پروژه
+## Project map
 
 ```
 astro-skeleton/
-├── astro.config.mjs        ← پیکربندی SSR + آداپتر Node + تیلویند
-├── package.json            ← وابستگی‌های پین‌شده — dep جدید ممنوع
-├── scripts/seed.mjs        ← پرکردن دیتابیس با مقاله نمونه
-├── PROMPTS/                ← پرامپت‌های آماده برای وظایف رایج
-├── db/                     ← دیتابیس runtime اینجا ساخته می‌شود (app.db)
+├── astro.config.mjs        ← SSR config + Node adapter + Tailwind
+├── package.json            ← pinned dependencies — no new deps allowed
+├── scripts/seed.mjs        ← fill the database with sample articles
+├── PROMPTS/                ← ready-made prompts for common tasks
+├── db/                     ← runtime database lives here (app.db)
 └── src/
-    ├── assets/fonts/       ← فونت Vazirmatn باندل‌شده — فونت آنلاین ممنوع
-    ├── styles/global.css   ← تیلویند v4 + فونت + توکن‌های رنگ
+    ├── assets/fonts/       ← bundled Vazirmatn font — online fonts forbidden
+    ├── styles/global.css   ← Tailwind v4 + font + color tokens
     ├── lib/
-    │   ├── db.ts           ← اتصال singleton + اسکیما + هلپرهای all/get/run
-    │   ├── posts.ts        ← repo دامنه posts — تمام SQL فقط اینجا
-    │   ├── validate.ts     ← اعتبارسنجی دست‌ساز با پیام فارسی
-    │   └── types.ts        ← تایپ‌های مشترک Post و ApiOk/ApiErr
+    │   ├── db.ts           ← singleton connection + schema + all/get/run helpers
+    │   ├── posts.ts        ← posts repo — all SQL lives here
+    │   ├── validate.ts     ← hand-rolled validation with user-facing messages
+    │   └── types.ts        ← shared types: Post and ApiOk/ApiErr
     ├── layouts/BaseLayout.astro   ← <html lang="fa" dir="rtl">
     ├── components/         ← Header, Footer, PostCard, FormField
     └── pages/
-        ├── index.astro           ← خانه
-        ├── 404.astro             ← صفحه گمشده — استاندارد Astro
-        ├── posts/                ← لیست و جزئیات (الگوهای مرجع)
-        ├── admin/posts/          ← جدول + فرم ساخت + فرم ویرایش
-        └── api/posts/            ← endpointهای JSON
+        ├── index.astro           ← home
+        ├── 404.astro             ← missing page — standard Astro
+        ├── posts/                ← list and detail (reference patterns)
+        ├── admin/posts/          ← table + create form + edit form
+        └── api/posts/            ← JSON endpoints
 ```
 
-## برای هر کار، از کدام فایل کپی کن
+## For each task, copy from
 
-| کار | فایل مرجع |
+| Task | Reference file |
 |---|---|
-| صفحه لیست جدید | از `src/pages/posts/index.astro` کپی کن |
-| صفحه جزئیات | از `src/pages/posts/[slug].astro` کپی کن |
-| فرم + ساخت | از `admin/posts/new.astro` + `api/posts/index.ts` کپی کن |
-| ویرایش/حذف | از `admin/posts/[id]/edit.astro` + `api/posts/[id].ts` کپی کن |
-| دامنه جدید دیتابیس | از `lib/posts.ts` + جدول posts در `SCHEMA` داخل `lib/db.ts` کپی کن |
-| کامپوننت جدید | از `components/PostCard.astro` کپی کن |
+| New list page | copy `src/pages/posts/index.astro` |
+| New detail page | copy `src/pages/posts/[slug].astro` |
+| New form + create | copy `admin/posts/new.astro` + `api/posts/index.ts` |
+| Edit / delete | copy `admin/posts/[id]/edit.astro` + `api/posts/[id].ts` |
+| New DB domain | copy `lib/posts.ts` + the posts table in `SCHEMA` inside `lib/db.ts` |
+| New component | copy `components/PostCard.astro` |
 
-## قواعد ثابت — هرگز نقض نشود
+## Fixed rules — never violate
 
-1. **همهٔ صفحات و کامپوننت‌ها `.astro` هستند — فایل `.tsx` / `.jsx` / React ممنوع.** این پروژه React ندارد؛ هیچ `export default` کامپوننتی وجود ندارد. صفحات front-matter با `---` شروع می‌شوند و HTML داخل تگ‌های Astro می‌آید.
-2. **شکل پاسخ JSON در همه endpointها یکسان:** موفق `{ "ok": true, "data": ... }` — خطا `{ "ok": false, "error": "پیام فارسی" }` همراه با کد 4xx/5xx.
-3. **فرم‌ها کلاسیک‌اند:** `<form method="POST" action="/api/...">` + ریدایرکت 302 بعد از موفقیت. فرم‌های HTML متد PUT/DELETE نمی‌فرستند — فیلد مخفی `_method` را با POST بفرست و در endpoint همان‌طور تفسیر کن.
-4. **SQL فقط در فایل repo همان دامنه** (مثل `lib/posts.ts`) و همیشه با پارامترهای `?` — هرگز الحاق رشته.
-5. **هر endpoint با `try/catch` شروع می‌شود؛** خطای دیتابیس با `console.error` لاگ و پیام عمومی فارسی به کاربر برمی‌گردد.
-6. **هیچ فایل `.astro` یا `.ts` از ۱۲۰ خط بیشتر نشود.** بزرگ شد → بخشی به `lib` یا کامپوننت منتقل شود.
-7. **بدون dep جدید، بدون CDN، بدون فونت آنلاین، بدون fetch به بیرون** در زمان build یا اجرا.
-8. **شناسه‌ها انگلیسی، کامنت‌ها و متن UI فارسی.** کامنت «چرا» را توضیح می‌دهد نه «چه».
-9. **اعتبارسنجی رد شد → ریدایرکت به همان فرم با `?error=پیام` + حفظ مقادیر فیلدها در query.**
-10. **صفحات نازک‌اند:** صفحه فقط از repo می‌خواند و به کامپوننت می‌دهد — منطق در `lib`.
+1. **Every page and component is `.astro` — `.tsx` / `.jsx` / React files are forbidden.** This project does not use React; there is no component-style `export default`. Pages start with a `---` front-matter block and the HTML lives inside Astro tags.
+2. **The JSON response shape is identical in every endpoint:** success `{ "ok": true, "data": ... }` — error `{ "ok": false, "error": "message" }` with a 4xx/5xx status code.
+3. **Forms are classic:** `<form method="POST" action="/api/...">` + a 302 redirect after success. HTML forms cannot send PUT/DELETE — send a hidden `_method` field via POST and interpret it in the endpoint.
+4. **SQL lives only in the domain's repo file** (like `lib/posts.ts`) and always uses `?` parameters — never string concatenation.
+5. **Every endpoint starts with `try/catch`;** database errors are logged with `console.error` and return a generic user-facing error message.
+6. **No `.astro` or `.ts` file exceeds 120 lines.** If it grows, move part of it into `lib` or a component.
+7. **No new dependencies, no CDN, no online fonts, no outbound fetch** at build or runtime.
+8. **Identifiers (names) are English; user-facing UI text is Persian** (this product is a Persian RTL site). Comments are English and explain "why", not "what".
+9. **Validation rejected → redirect back to the form with `?error=message` + keep the field values in the query.**
+10. **Pages are thin:** a page only reads from the repo and passes data to components — logic lives in `lib`.
 
-## نسخه‌های پین‌شده
+## Pinned versions
 
-این نسخه‌ها در `package-lock.json` قفل شده‌اند — در روز قطعی هیچ‌کدام آپدیت نشود:
+These versions are locked in `package-lock.json` — do not update them, especially offline:
 
-| پکیج | نسخه |
+| Package | Version |
 |---|---|
 | astro | 5.18.2 |
 | @astrojs/node | 9.5.5 |
@@ -66,6 +66,6 @@ astro-skeleton/
 | typescript | 5.9.3 |
 | Node.js | 20.20.2 |
 
-## خروجی
+## Output
 
-فقط فایل‌های جدید/تغییریافته را خروجی بده، هر فایل با مسیر کاملش.
+Output only the new/changed files, each with its full path.

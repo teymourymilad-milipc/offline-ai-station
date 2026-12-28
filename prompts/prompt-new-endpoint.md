@@ -1,19 +1,19 @@
-# پرامپت: endpoint جدید
+# Prompt: new endpoint
 
-فایل ARCHITECTURE.md ضمیمه شده است؛ آن را به‌عنوان تنها قانون این پروژه بپذیر.
-فایل‌های ضمیمه‌شده را بخوان. از دانش داخلی خودت دربارهٔ Astro استفاده نکن؛ از الگوی همین فایل‌ها کپی کن.
-dep جدید ممنوع. فونت/CDN خارجی ممنوع. فقط فایل‌های جدید/تغییریافته را با مسیر کامل خروجی بده.
+The file ARCHITECTURE.md is attached; accept it as the only law of this project.
+Read the attached files. Do not use your built-in knowledge about Astro; copy the pattern of the attached files.
+No new dependencies. No external fonts/CDN. Output only the new/changed files, with their full paths.
 
-## درخواست
+## Request
 
-یک endpoint جدید برای دامنه «X» بساز که ... (متدها و رفتار موردنظر را بنویس)
+Create a new endpoint for the domain "X" that ... (state the methods and expected behavior)
 
-## فایل مرجع برای کپی
+## Reference files to copy
 
-- لیست + ساخت ← از `src/pages/api/posts/index.ts` کپی کن
-- تک‌آیتم (GET/PUT/DELETE) ← از `src/pages/api/posts/[id].ts` کپی کن
-- خواندن/نوشتن دیتابیس ← تابع repo دامنه را در `src/lib/posts.ts` بساز (جدول جدید = فایل repo جدید)
+- List + create ← copy `src/pages/api/posts/index.ts`
+- Single item (GET/PUT/DELETE) ← copy `src/pages/api/posts/[id].ts`
+- Database access ← create the domain repo functions in a new `src/lib/<domain>.ts` (new table = new repo file)
 
-## فایل‌های ضمیمه
+## Attached files
 
-(فایل ARCHITECTURE.md و فایل‌های مرجع مربوطه را اینجا بچسبان)
+(paste ARCHITECTURE.md and the relevant reference files here)

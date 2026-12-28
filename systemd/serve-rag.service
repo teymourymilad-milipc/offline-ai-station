@@ -1,5 +1,5 @@
 [Unit]
-Description=Open WebUI — چت و RAG محلی
+Description=Open WebUI — local chat and RAG
 StartLimitIntervalSec=120
 StartLimitBurst=5
 
@@ -15,7 +15,7 @@ Environment=RAG_EMBEDDING_CONTENT_PREFIX=passage:
 ExecStart=%h/openwebui-env/bin/open-webui serve --port 3000
 Restart=on-failure
 RestartSec=5
-# Open WebUI سنگین است — سقف رم که کل دسکتاپ را نجات دهد
+# Open WebUI is heavy — a RAM ceiling so it cannot take the desktop down
 MemoryMax=4G
 
 [Install]

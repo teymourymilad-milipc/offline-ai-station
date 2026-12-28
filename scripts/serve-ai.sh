@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# سرور مدل محلی — برای تغییر مدل فقط MODEL_PATH را عوض کن و بعد:
+# Local model server — to switch models, change MODEL_PATH, then:
 #   systemctl --user restart llama-server
-# پیش‌فرض: مدل کدنویس (Coder) — برای چت عمومی، مسیر را به Instruct برگردان:
-#   $HOME/models/Qwen2.5-7B-Instruct-Q4_K_M.gguf با ALIAS=qwen2.5-7b
+# Default: the coder model — for general chat, switch to:
+#   $HOME/models/Qwen2.5-7B-Instruct-Q4_K_M.gguf with ALIAS=qwen2.5-7b
 MODEL_PATH="$HOME/models/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf"
 ALIAS="qwen2.5-coder-7b"
 PORT=8080

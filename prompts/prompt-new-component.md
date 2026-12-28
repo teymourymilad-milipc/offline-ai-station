@@ -1,18 +1,18 @@
-# پرامپت: کامپوننت جدید
+# Prompt: new component
 
-فایل ARCHITECTURE.md ضمیمه شده است؛ آن را به‌عنوان تنها قانون این پروژه بپذیر.
-فایل‌های ضمیمه‌شده را بخوان. از دانش داخلی خودت دربارهٔ Astro استفاده نکن؛ از الگوی همین فایل‌ها کپی کن.
-dep جدید ممنوع. فونت/CDN خارجی ممنوع. فقط فایل‌های جدید/تغییریافته را با مسیر کامل خروجی بده.
+The file ARCHITECTURE.md is attached; accept it as the only law of this project.
+Read the attached files. Do not use your built-in knowledge about Astro; copy the pattern of the attached files.
+No new dependencies. No external fonts/CDN. Output only the new/changed files, with their full paths.
 
-## درخواست
+## Request
 
-یک کامپوننت جدید به نام `XName.astro` بساز با این props: ... (props و ظاهر موردنظر را دقیق بنویس)
+Create a new component named `XName.astro` with these props: ... (write the exact props and the desired appearance)
 
-## فایل مرجع برای کپی
+## Reference files to copy
 
-- کامپوننت نمایشی ← از `src/components/PostCard.astro` کپی کن
-- کامپوننت فرم ← از `src/components/FormField.astro` کپی کن
+- Display component ← copy `src/components/PostCard.astro`
+- Form component ← copy `src/components/FormField.astro`
 
-## فایل‌های ضمیمه
+## Attached files
 
-(فایل ARCHITECTURE.md و فایل‌های مرجع مربوطه را اینجا بچسبان)
+(paste ARCHITECTURE.md and the relevant reference files here)

@@ -1,16 +1,17 @@
 [Unit]
-Description=llama-server — مدل محلی (Qwen2.5-7B-Instruct)
-# اگر ۵ بار در ۲ دقیقه کرش کرد، دست نگه دار (محافظت در برابر کرش‌لوپ)
+Description=llama-server — local model (Qwen2.5-7B-Instruct)
+# If it crashes 5 times within 2 minutes, stop retrying (crash-loop protection)
 StartLimitIntervalSec=120
 StartLimitBurst=5
 
 [Service]
-# اسکریپت همان serve-ai.sh است — exec داخلش برای systemd ایده‌آل است
+# ExecStart is the serve-ai.sh script — the exec inside it is ideal for systemd
 ExecStart=%h/bin/serve-ai.sh
-# کرش یا kill → ۵ ثانیه بعد دوباره بالا
+# Crash or kill → back up after 5 seconds
 Restart=on-failure
 RestartSec=5
-# سقف رم — اگر KV بزرگ نشد و OOM شد، فقط این سرویس ری‌استارت می‌شود نه کل دسکتاپ
+# Memory ceiling — if the KV cache runs away and OOM happens, only this service
+# restarts, not the whole desktop
 MemoryMax=10G
 
 [Install]

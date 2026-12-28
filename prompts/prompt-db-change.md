@@ -1,19 +1,19 @@
-# پرامپت: تغییر دیتابیس
+# Prompt: database change
 
-فایل ARCHITECTURE.md ضمیمه شده است؛ آن را به‌عنوان تنها قانون این پروژه بپذیر.
-فایل‌های ضمیمه‌شده را بخوان. از دانش داخلی خودت دربارهٔ Astro استفاده نکن؛ از الگوی همین فایل‌ها کپی کن.
-dep جدید ممنوع. فونت/CDN خارجی ممنوع. فقط فایل‌های جدید/تغییریافته را با مسیر کامل خروجی بده.
+The file ARCHITECTURE.md is attached; accept it as the only law of this project.
+Read the attached files. Do not use your built-in knowledge about Astro; copy the pattern of the attached files.
+No new dependencies. No external fonts/CDN. Output only the new/changed files, with their full paths.
 
-## درخواست
+## Request
 
-به جدول «X» این ستون/جدول جدید را اضافه کن: ... (نام ستون‌ها و نوعشان را دقیق بنویس)
+Add this column/table to "X": ... (write the exact column names and types)
 
-## نکته‌های اجباری
+## Mandatory notes
 
-- اسکیما فقط در `SCHEMA` داخل `src/lib/db.ts` تغییر می‌کند
-- کوئری‌ها فقط در فایل repo همان دامنه (مثل `src/lib/posts.ts`) — پارامترهای `?` همیشه
-- هر کوئری جدید باید از هلپرهای `all` / `get` / `run` در `src/lib/db.ts` استفاده کند
+- The schema changes only inside `SCHEMA` in `src/lib/db.ts`
+- Queries live only in the domain's repo file (like `src/lib/posts.ts`) — always with `?` parameters
+- Every new query must use the `all` / `get` / `run` helpers from `src/lib/db.ts`
 
-## فایل‌های ضمیمه
+## Attached files
 
-(فایل ARCHITECTURE.md و `src/lib/db.ts` و فایل repo مربوطه را اینجا بچسبان)
+(paste ARCHITECTURE.md, `src/lib/db.ts` and the relevant repo file here)
